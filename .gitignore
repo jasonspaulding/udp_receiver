@@ -2,3 +2,7 @@ sim/
 obj_dir/
 *.vcd
 *.fst
+
+sim_build/
+__pycache__/
+results.xml

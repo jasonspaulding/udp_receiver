@@ -9,14 +9,14 @@ module crc32(
 
 logic [31:0] crcDivisor = 32'hEDB88320; // CRC Polynomial Constant
 
-logic [31:0] remainder; // always one cycle behind for data
+logic [31:0] remainder; // One cycle behind for data
 
-logic [31:0] nextRemainder; // calculated for the current cycle to be assigned to remainder
+logic [31:0] nextRemainder; // Calculated for the current cycle to be assigned to remainder
 
-logic bit0; // temp wire to hold the 0th bit of the remainder during combinational calculation
+logic bit0; // 0th bit of the remainder, held temporarily during combinational calculation
 
 always_ff @(posedge clk) begin
-    if (init) remainder <= 32'hFFFFFFFF; // starting value for CRC32
+    if (init) remainder <= 32'hFFFFFFFF; // Starting value for CRC32
     else if (data_valid) remainder <= nextRemainder;
 end
 
@@ -25,7 +25,7 @@ always_comb begin
 
     nextRemainder ^= {{28{1'b0}}, data_in};
     
-    for (int i = 0; i < 4; i++) begin //4 loops of polynomial division for a cycle
+    for (int i = 0; i < 4; i++) begin // Performs polynomial division for given nibble
         bit0 = nextRemainder[0];
         nextRemainder >>= 1;
         if (bit0) nextRemainder ^= crcDivisor;
@@ -34,6 +34,6 @@ end
 
 assign crc_out = remainder;
 
-assign crc_ok = (remainder == 0) ? 0 : 1;
+assign crc_ok = (crc_out == 32'hDEBB20E3) ? 1 : 0;
 
 endmodule
