@@ -20,6 +20,15 @@ always_ff @(posedge clk) begin
     else if (data_valid) remainder <= nextRemainder;
 end
 
+/*
+Polynomial division is performed for each nibble as follows:
+    1) XOR current remainder with new nibble
+    2) Take LSB of that result 
+        if HIGH --> XOR with crc polynomial, then shift
+        if LOW --> just shift
+    3) Repeat for each bit in nibble
+*/
+
 always_comb begin
     nextRemainder = remainder;
 
