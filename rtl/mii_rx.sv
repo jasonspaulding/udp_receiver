@@ -26,6 +26,19 @@ assign frame_good = (crc_ok && eof);
 assign frame_bad = (!crc_ok && eof);
 
 
+// Start of frame detection
 
+logic [1:0] sof_detect_state;
+logic [1:0] next_sof_detect_state;
+
+always_ff @(posedge RX_CLK) begin
+    sof_detect_state <= next_sof_detect_state;
+end
+
+always_comb begin
+    
+end
+
+assign sof = (sof_detect_state == 2'd3) ? 1 : 0;
 
 endmodule
